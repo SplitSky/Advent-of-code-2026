@@ -14,12 +14,16 @@ fn main() {
 
     // count the entries in entries
     entries.sort();
-    let mut keys = entries;
+    let mut keys = entries.clone();
     keys.dedup();
 
-    let counts = HashSet<String, String>::new();
-    // use the hashset to keep track of the counts for each of the ids.
-    // multiple the top 3 and return the value
+    //let mut counts = std::collections::HashMap::new();
+    //for entry in entries {
+    //    *counts.entry(entry).or_insert(0) += 1;
+    //}
+
+    // use btree
+    let count: BTreeMap<&u32, &String> = count.iter().map(|(k, v)| (v, k)).collect();
 }
 
 fn read_lines<P>(filename: P) -> io::Result<io::Lines<io::BufReader<File>>>
