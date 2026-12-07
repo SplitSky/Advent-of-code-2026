@@ -10,3 +10,10 @@ Linked list needs the following functions:
 1. move to next item
 2. list of items stored as vector
 3. max length for overflow calculation
+
+# part 2
+The part 2 is basically using the circular queue the other way. You need to re-order the tiles available to optimise for maximum journey length. That it sonde using the backwards distance.
+
+The tiles are popped from the list until none are left.
+
+The distance from the current tile to the next most optimal tile is give by travelling backwards in the circular linked list

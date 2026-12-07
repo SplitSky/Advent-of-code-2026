@@ -20,6 +20,10 @@ impl LinkedList {
     fn curr_tile(&self) -> char {
         self.items[self.current_index]
     }
+
+    fn back_tile(&self, index: usize) {
+        // returns the tile backwards from current one by an index offset
+    }
 }
 
 fn read_lines(filename: &str) -> Vec<String> {
@@ -38,13 +42,12 @@ fn distance_to_next(instruction: char, q: &mut LinkedList) -> u32 {
         current_instruction = q.curr_tile();
     }
     while instruction != current_instruction {
-        println!("{}", instruction);
         current_instruction = q.move_next();
     }
     q.distance_travelled
 }
 
-fn main() {
+fn part_1() {
     let mut q = LinkedList {
         items: vec!['r', 'o', 'y', 'g', 'b', 'v'],
         max_size: 5,
@@ -61,4 +64,11 @@ fn main() {
     }
 
     println!("distance travelled = {}", q.distance_travelled);
+}
+
+fn main() {
+    // part_1
+    part_1();
+    // part 2
+    todo!();
 }
