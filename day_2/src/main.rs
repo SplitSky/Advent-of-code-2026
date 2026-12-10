@@ -27,8 +27,10 @@ impl LinkedList {
         self.items[rounded_index]
     }
 
-    fn gen_optimal_tile(&self, curr_tile: &char, poss_tiles: Vec<char>) -> char {
-        // iterates over the optimal tiles until a possible value is
+    fn find_index(&self, tile: char) -> usize {
+        // returns the index given a tile
+        let tiles = self.items.clone();
+        tiles.iter().position(|&r| r == tile).unwrap()
     }
 }
 
@@ -66,6 +68,65 @@ fn part_1() {
     //let output = "vbgyor".to_string();
 
     for char in output.chars() {
+        distance_to_next(char, &mut q);
+    }
+
+    println!("distance travelled = {}", q.distance_travelled);
+}
+
+fn remove_char(input: &mut String, character: char) {
+    if let Some(index) = input.find(character) {
+        input.remove(index);
+    }
+}
+
+fn optimal_tile(tile: &char, poss_tiles: &mut String) -> char {
+    let mut q = LinkedList {
+        items: vec!['r', 'o', 'y', 'g', 'b', 'v'],
+        max_size: 5,
+        current_index: 0,
+        distance_travelled: 0,
+    };
+    // assign index correctly
+    q.current_index = q.find_index(tile); // set current index
+    let poss_tiles: Vec<char> = poss_tiles.chars().collect();
+
+    for i in 1..q.items.len() {
+        // iterate over possible tiles
+        let candidate = q.back_tile(i);
+        if poss_tiles.contains(&candidate) {
+            // pop tile from possible tiles and return tile
+            remove_char(poss_tiles, candidate);
+        } else {
+            // the candidates is empty
+            // return instruction
+        }
+    }
+}
+
+fn pre_process(tiles: String, q: LinkedList) -> String {
+    // takes in the available tiles and returns an optimised instruction set
+    let new_instruction = "".to_string();
+    for tile in tiles.chars() {}
+
+    new_instruction
+}
+
+fn part_2() {
+    let mut q = LinkedList {
+        items: vec!['r', 'o', 'y', 'g', 'b', 'v'],
+        max_size: 5,
+        current_index: 0,
+        distance_travelled: 0,
+    };
+
+    let lines = read_lines("../input.txt");
+    // let output = lines[0].clone();
+    let output = "vbgyor".to_string();
+
+    let instructions = pre_process(output, q);
+
+    for char in instructions.chars() {
         distance_to_next(char, &mut q);
     }
 
