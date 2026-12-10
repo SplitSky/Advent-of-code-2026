@@ -21,8 +21,14 @@ impl LinkedList {
         self.items[self.current_index]
     }
 
-    fn back_tile(&self, index: usize) {
+    fn back_tile(&self, index: usize) -> char {
         // returns the tile backwards from current one by an index offset
+        let rounded_index = index % 6; // -1 -> mod 6 = 5 etc.
+        self.items[rounded_index]
+    }
+
+    fn gen_optimal_tile(&self, curr_tile: &char, poss_tiles: Vec<char>) -> char {
+        // iterates over the optimal tiles until a possible value is
     }
 }
 
