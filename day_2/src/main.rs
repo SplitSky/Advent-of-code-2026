@@ -88,26 +88,32 @@ fn optimal_tile(tile: &char, poss_tiles: &mut String) -> char {
         distance_travelled: 0,
     };
     // assign index correctly
-    q.current_index = q.find_index(tile); // set current index
-    let poss_tiles: Vec<char> = poss_tiles.chars().collect();
+    q.current_index = q.find_index(tile.clone()); // set current index
 
-    for i in 1..q.items.len() {
+    let mut i = 1;
+    let mut candidate = q.back_tile(i);
+    while i < q.items.len() {
         // iterate over possible tiles
-        let candidate = q.back_tile(i);
-        if poss_tiles.contains(&candidate) {
+        candidate = q.back_tile(i);
+        if poss_tiles.contains(candidate) {
             // pop tile from possible tiles and return tile
             remove_char(poss_tiles, candidate);
-        } else {
-            // the candidates is empty
-            // return instruction
+            return candidate;
         }
+        i += 1;
     }
+    candidate // return last candidate tried
 }
 
 fn pre_process(tiles: String, q: LinkedList) -> String {
     // takes in the available tiles and returns an optimised instruction set
-    let new_instruction = "".to_string();
-    for tile in tiles.chars() {}
+    let mut new_instruction = "".to_string();
+    let mut possible_tiles = tiles.clone(); // define mutable state
+
+    new_instruction += tiles[0];
+    while !possible_tiles.is_empty() {
+        optimal_tile(tile, possible_tiles);
+    }
 
     new_instruction
 }
