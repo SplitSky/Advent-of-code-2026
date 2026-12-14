@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::fs::read_to_string;
 
 struct LinkedList {
@@ -21,10 +22,11 @@ impl LinkedList {
         self.items[self.current_index]
     }
 
-    fn back_tile(&self, index: usize) -> char {
+    fn back_tile(&self, index: i32) -> char {
         // returns the tile backwards from current one by an index offset
-        let rounded_index = index % 6; // -1 -> mod 6 = 5 etc.
-        self.items[rounded_index]
+        let rounded_index = (index % 6).abs(); // -1 -> mod 6 = 5 etc.
+        println!("rounded_index = {}", rounded_index);
+        self.items[rounded_index as usize]
     }
 
     fn find_index(&self, tile: char) -> usize {
@@ -55,6 +57,14 @@ fn distance_to_next(instruction: char, q: &mut LinkedList) -> u32 {
     q.distance_travelled
 }
 
+fn count_letters(input: &str) -> HashMap<char, usize> {
+    let mut counts = HashMap::new();
+    for letter in input.chars() {
+        *counts.entry(letter).or_insert(0) += 1;
+    }
+    counts
+}
+
 fn part_1() {
     let mut q = LinkedList {
         items: vec!['r', 'o', 'y', 'g', 'b', 'v'],
@@ -66,21 +76,13 @@ fn part_1() {
     let lines = read_lines("../input.txt");
     let output = lines[0].clone();
     //let output = "vbgyor".to_string();
-
     for char in output.chars() {
         distance_to_next(char, &mut q);
     }
-
     println!("distance travelled = {}", q.distance_travelled);
 }
 
-fn remove_char(input: &mut String, character: char) {
-    if let Some(index) = input.find(character) {
-        input.remove(index);
-    }
-}
-
-fn optimal_tile(tile: &char, poss_tiles: &mut String) -> char {
+fn optimal_tile(tile: &char, poss_tiles: &mut HashMap<char, usize>) -> char {
     let mut q = LinkedList {
         items: vec!['r', 'o', 'y', 'g', 'b', 'v'],
         max_size: 5,
@@ -89,32 +91,32 @@ fn optimal_tile(tile: &char, poss_tiles: &mut String) -> char {
     };
     // assign index correctly
     q.current_index = q.find_index(tile.clone()); // set current index
-
-    let mut i = 1;
-    let mut candidate = q.back_tile(i);
-    while i < q.items.len() {
-        // iterate over possible tiles
-        candidate = q.back_tile(i);
-        if poss_tiles.contains(candidate) {
-            // pop tile from possible tiles and return tile
-            remove_char(poss_tiles, candidate);
-            return candidate;
+    let mut c: char = 'z';
+    for i in 0..6 {
+        c = q.back_tile(-1 * i);
+        if poss_tiles.contains_key(&c) {
+            if let Some(value) = poss_tiles.get_mut(&c) {
+                *value = value.saturating_sub(1);
+            }
+            poss_tiles.retain(|_key, value| *value != 0);
+            return c;
         }
-        i += 1;
     }
-    candidate // return last candidate tried
+    c
 }
 
-fn pre_process(tiles: String, q: LinkedList) -> String {
-    // takes in the available tiles and returns an optimised instruction set
+fn pre_process(output: &String) -> String {
+    let mut poss_tiles = count_letters(output);
     let mut new_instruction = "".to_string();
-    let mut possible_tiles = tiles.clone(); // define mutable state
-
-    new_instruction += tiles[0];
-    while !possible_tiles.is_empty() {
-        optimal_tile(tile, possible_tiles);
+    let mut curr_tile: char = 'r';
+    for thing in output.chars() {
+        println!("{}", thing);
+        let new_tile = optimal_tile(&curr_tile, &mut poss_tiles);
+        println!(" new tile is: {}", new_tile);
+        println!("the poss_tiles {:?}", poss_tiles);
+        new_instruction.push(new_tile);
+        curr_tile = new_tile.clone();
     }
-
     new_instruction
 }
 
@@ -128,9 +130,10 @@ fn part_2() {
 
     let lines = read_lines("../input.txt");
     // let output = lines[0].clone();
-    let output = "vbgyor".to_string();
+    let output = "rybryb".to_string();
 
-    let instructions = pre_process(output, q);
+    let instructions = pre_process(&output);
+    println!("new instructions = {}", instructions);
 
     for char in instructions.chars() {
         distance_to_next(char, &mut q);
@@ -143,5 +146,5 @@ fn main() {
     // part_1
     part_1();
     // part 2
-    todo!();
+    part_2();
 }
