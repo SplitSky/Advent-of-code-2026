@@ -84,7 +84,7 @@ fn part_1() {
 
 fn optimal_tile(tile: &char, poss_tiles: &mut HashMap<char, usize>) -> char {
     let mut q = LinkedList {
-        items: vec!['r', 'o', 'y', 'g', 'b', 'v'],
+        items: vec!['r', 'v', 'b', 'g', 'y', 'o'],
         max_size: 5,
         current_index: 0,
         distance_travelled: 0,
@@ -129,8 +129,8 @@ fn part_2() {
     };
 
     let lines = read_lines("../input.txt");
-    // let output = lines[0].clone();
-    let output = "rybryb".to_string();
+    let output = lines[0].clone();
+    // let output = "rybryb".to_string();
 
     let instructions = pre_process(&output);
     println!("new instructions = {}", instructions);
