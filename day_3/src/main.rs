@@ -11,7 +11,6 @@ impl Board {
         return return_str[j];
     }
     fn check_square(&self, i: usize, j: usize, size: usize) -> bool {
-        // check if tree exists at points that make a square
         if self.check(i, j) {
             if self.check(i + size, j) {
                 if self.check(i, j + size) {
@@ -29,24 +28,24 @@ impl Board {
         value == '#'
     }
 
-    fn check_all_squares(&self) -> u32 {
-        let mut tree_count = 0;
-        for i in 0..self.max_i - 1 {
-            for j in 0..self.max_j - 1 {
-                let mut limits: Vec<usize> = vec![self.max_i, self.max_j];
+    fn check_all_squares(&self) -> i32 {
+        // check square at 0,0
+        let mut square_count = 0;
+        for i in 0..self.max_i {
+            for j in 0..self.max_j {
+                let mut limits: Vec<usize> = vec![self.max_i - i, self.max_j - j];
                 limits.sort();
-                limits.reverse();
-                let max_size = limits[0];
-                for size in 0..self.max_i - 1 {
-                    // limit to be under len - i
-                    if self.check_square(i, j, size) {
-                        tree_count += 1;
+                let max_size = limits[0] - 1;
+                if max_size != 0 {
+                    for s in 0..max_size - 1 {
+                        if self.check_square(i, j, s) {
+                            square_count += 1;
+                        }
                     }
                 }
             }
         }
-
-        tree_count
+        square_count
     }
 }
 
@@ -60,10 +59,8 @@ fn read_lines(filename: &str) -> Vec<String> {
 
 fn part_1() {
     println!("part 1");
+    //let lines = read_lines("../test_input.txt");
     let lines = read_lines("../input.txt");
-    println!("{}", lines.len());
-    println!("{}", lines[0].len());
-    //println!("{:?}", lines);
 
     let board: Board = Board {
         board: lines.clone(),
